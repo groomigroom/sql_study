@@ -34,7 +34,8 @@ SHOW CREATE TABLE posts;
 -----------------------------------------
 외래키 on delete cascade로 바꾸기
 
-MySQL에서는 기존 외래키(Foreign Key) 제약 조건을 ALTER로 직접 수정하는 문법이 없기 때문에, 기존 제약 조건을 삭제(DROP)한 뒤 ON DELETE CASCADE 옵션을 포함하여 다시 생성(ADD)해야 합니다.
+MySQL에서는 기존 외래키(Foreign Key) 제약 조건을 ALTER로 직접 수정하는 문법이 없기 때문에, 
+기존 제약 조건을 삭제(DROP)한 뒤 ON DELETE CASCADE 옵션을 포함하여 다시 생성(ADD)해야 합니다.
 
 변경 SQL 쿼리
 
@@ -50,7 +51,14 @@ ADD CONSTRAINT FKhwe6r24tlx76ddjtqcff8m3mx
 
 참고 사항
 
-• 제약 조건 이름 유지: 위 쿼리는 기존에 자동 생성된 제약 조건 이름(FKhwe6r24tlx76ddjtqcff8m3mx)을 그대로 다시 사용합니다. 만약 더 직관적인 이름(예: fk_테이블명_userid)으로 바꾸고 싶다면 ADD CONSTRAINT 뒤의 이름만 원하는 대로 수정하면 됩니다.
-• 데이터 삭제 주의: ON DELETE CASCADE가 적용되면 부모 테이블(login_users)에서 특정 userid가 삭제될 때, 자식 테이블의 해당 userid 데이터도 경고 없이 즉시 함께 삭제됩니다. 운영 환경이라면 실행 전 반드시 확인하시기 바랍니다.
-• JPA / Hibernate 사용 시: 제약 조건 이름이 FKhwe6... 형태인 것으로 보아 JPA를 사용 중이실 확률이 높습니다. DB에서 직접 수정하더라도, 추후 애플리케이션 재시작 시 ddl-auto 설정(create, update 등)에 의해 덮어씌워질 수 있으므로 엔티티 코드에도 @OnDelete(action = OnDeleteAction.CASCADE) 또는 cascade = CascadeType.REMOVE 설정을 함께 맞춰두는 것이 좋습니다.
-혹시 JPA(Spring Boot) 환경을 사용 중이신가요? 사용 중인 연관관계 어노테이션(@ManyToOne, @OneToMany 등)을 알려주시면 엔티티 코드에 설정하는 방법도 함께 안내해 드릴 수 있습니다.
+• 제약 조건 이름 유지: 위 쿼리는 기존에 자동 생성된 제약 조건 이름(FKhwe6r24tlx76ddjtqcff8m3mx)을 
+그대로 다시 사용합니다. 만약 더 직관적인 이름(예: fk_테이블명_userid)으로 바꾸고 싶다면 
+ADD CONSTRAINT 뒤의 이름만 원하는 대로 수정하면 됩니다.
+• 데이터 삭제 주의: ON DELETE CASCADE가 적용되면 부모 테이블(login_users)에서 특정 userid가 삭제될 때, 
+자식 테이블의 해당 userid 데이터도 경고 없이 즉시 함께 삭제됩니다. 운영 환경이라면 실행 전 반드시 확인하시기 바랍니다.
+• JPA / Hibernate 사용 시: 제약 조건 이름이 FKhwe6... 형태인 것으로 보아 JPA를 사용 중이실 확률이 높습니다. 
+DB에서 직접 수정하더라도, 추후 애플리케이션 재시작 시 ddl-auto 설정(create, update 등)에 의해 덮어씌워질 수 
+있으므로 엔티티 코드에도 @OnDelete(action = OnDeleteAction.CASCADE) 또는 cascade = CascadeType.REMOVE 
+설정을 함께 맞춰두는 것이 좋습니다.
+혹시 JPA(Spring Boot) 환경을 사용 중이신가요? 사용 중인 연관관계 어노테이션(@ManyToOne, @OneToMany 등)을 
+알려주시면 엔티티 코드에 설정하는 방법도 함께 안내해 드릴 수 있습니다.
