@@ -13,6 +13,7 @@ SELECT SYSDATE();
 # 자주 쓰는 활용 예시
 
 INSERT / UPDATE에서 현재 시각 넣기
+
 ```sql
 INSERT INTO logs (message, created_at)
 VALUES ('작업 시작', SYSDATE());
@@ -21,9 +22,12 @@ UPDATE users
 SET updated_at = SYSDATE()
 WHERE id = 1;
 ```
-• 날짜 포맷 변환 (DATE_FORMAT)sql
+
+날짜 포맷 변환 (DATE_FORMAT)
+
+```sql
 SELECT DATE_FORMAT(SYSDATE(), '%Y-%m-%d %H:%i:%s');
-코드를 사용할 때는 주의가 필요합니다.
+```
 
 ### `NOW()`와의 차이점
 * **`SYSDATE()`**: 함수가 **실행되는 순간**마다 시각을 새로 구해요 [0.6.4, 0.6.6]. 긴 쿼리나 `SLEEP()` 중간에 다시 호출하면 바뀐 시각이 나옵니다 [0.6.6, 0.6.7, 0.6.9].
