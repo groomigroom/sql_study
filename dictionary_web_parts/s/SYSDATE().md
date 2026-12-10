@@ -4,21 +4,23 @@
 
 ```sql
 SELECT SYSDATE();
-```
+
 -- 예: 2026-12-10 15:21:00 (문자열) 또는 SYSDATE() + 0 으로 숫자(YYYYMMDDHHMMSS) 형태 반환
-코드를 사용할 때는 주의가 필요합니다.
-• 괄호 ()를 꼭 붙여야 하며, 소수점 자릿수(SYSDATE(6))를 지정해 마이크로초까지 가져올 수도 있어요.
+```
 
-자주 쓰는 활용 예시
+괄호 ()를 꼭 붙여야 하며, 소수점 자릿수(SYSDATE(6))를 지정해 마이크로초까지 가져올 수도 있어요.
 
-• INSERT / UPDATE에서 현재 시각 넣기sql
+# 자주 쓰는 활용 예시
+
+INSERT / UPDATE에서 현재 시각 넣기
+```sql
 INSERT INTO logs (message, created_at)
 VALUES ('작업 시작', SYSDATE());
 
 UPDATE users
 SET updated_at = SYSDATE()
 WHERE id = 1;
-코드를 사용할 때는 주의가 필요합니다.
+```
 • 날짜 포맷 변환 (DATE_FORMAT)sql
 SELECT DATE_FORMAT(SYSDATE(), '%Y-%m-%d %H:%i:%s');
 코드를 사용할 때는 주의가 필요합니다.
