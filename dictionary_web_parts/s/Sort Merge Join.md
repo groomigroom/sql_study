@@ -1,4 +1,8 @@
-SQL에서 Sort Merge Join(소트 머지 조인)은 두 테이블을 조인 키 기준으로 각각 정렬(Sort)한 뒤, 정렬된 결과를 위에서부터 함께 내려가며 병합(Merge)하는 조인 방식입니다. 자세한 원리와 특징은 SQL Sort Merge Join(소트머지 조인)에서 확인할 수 있습니다. [1] (https://wikidocs.net/496263), [2] (https://bommbom.tistory.com/entry/SQL-Sort-Merge-Join%EC%86%8C%ED%8A%B8%EB%A8%B8%EC%A7%80-%EC%A1%B0%EC%9D%B8)
+```
+SQL에서 Sort Merge Join(소트 머지 조인)은 두 테이블을 조인 키 
+기준으로 각각 정렬(Sort)한 뒤, 정렬된 결과를 위에서부터 함께 내려가며 
+병합(Merge)하는 조인 방식입니다. 
+```
 
 동작 방식
 
