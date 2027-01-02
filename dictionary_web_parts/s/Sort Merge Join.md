@@ -4,10 +4,15 @@ SQL에서 Sort Merge Join(소트 머지 조인)은 두 테이블을 조인 키
 병합(Merge)하는 조인 방식입니다. 
 ```
 
-동작 방식
+# 동작 방식
 
-1. 소트(Sort) 단계: 각 테이블에서 조인 대상 데이터를 읽고 조인 컬럼 기준으로 정렬합니다(보통 메모리 영역을 활용하며, 커지면 디스크 임시 영역을 씁니다).
-2. 머지(Merge) 단계: 정렬된 두 집합의 위치를 전진시키며 조건에 맞는 행을 결합합니다. 한쪽에서 조건을 넘는 값이 나오면 그 구간은 멈추고 다음 위치부터 이어가므로, Nested Loop Join처럼 매번 처음부터 다시 찾지 않습니다. [1] (https://zhfvkq.tistory.com/123), [2] (https://modumunje.com/learn/sql/sqlp/theories/lesson-29e8), [3] (https://wikidocs.net/496263), [4] (https://bommbom.tistory.com/entry/SQL-Sort-Merge-Join%EC%86%8C%ED%8A%B8%EB%A8%B8%EC%A7%80-%EC%A1%B0%EC%9D%B8)
+```
+1. 소트(Sort) 단계: 각 테이블에서 조인 대상 데이터를 읽고 조인 컬럼 기준으로
+정렬합니다(보통 메모리 영역을 활용하며, 커지면 디스크 임시 영역을 씁니다).
+2. 머지(Merge) 단계: 정렬된 두 집합의 위치를 전진시키며 조건에 맞는 행을 결합합니다.
+한쪽에서 조건을 넘는 값이 나오면 그 구간은 멈추고 다음 위치부터 이어가므로,
+Nested Loop Join처럼 매번 처음부터 다시 찾지 않습니다. 
+```
 
 주요 특징
 
