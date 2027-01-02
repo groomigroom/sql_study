@@ -25,11 +25,12 @@ Nested Loop Join처럼 매번 처음부터 다시 찾지 않습니다.
 (단, Outer 쪽이 이미 정렬된 순서로 읽히면 정렬을 생략할 수 있는 여지가 있습니다).
 ```
 
-언제 유리한가
+# 언제 유리한가
 
+```
 • 조인 조건이 =(등치)가 아닌 비등치·범위 조건(BETWEEN, <, <=, >, >=)일 때 (Hash Join은 주로 등치 조인 중심)
 • 조인 컬럼에 인덱스가 없거나, 대량 데이터라 Nested Loop Join의 랜덤 액세스 비용이 클 때
-• 이미 필요한 정렬 순서가 확보된 집합을 합칠 때 [1] (https://wikidocs.net/496263), [2] (https://velog.io/@eunhye_/SQL-%EC%A1%B0%EC%9D%B8Join-%EC%88%98%ED%96%89-%EC%9B%90%EB%A6%AC), [3] (https://zhfvkq.tistory.com/123), [4] (https://modumunje.com/learn/sql/sqlp/theories/lesson-29e8), [5] (https://coding-factory.tistory.com/757)
-실행 계획에서는 보통 MERGE JOIN과 함께 양쪽 SORT (JOIN) 형태로 나타나며, 힌트(예: Oracle 계열의 USE_MERGE)로 유도하기도 합니다. [1] (https://wikidocs.net/496263), [2] (https://blog.naver.com/salinokl/221013502799)
-원하시는 방향에 맞춰 더 좁혀 볼 수 있어요:
-Nested Loop Join / Hash Join과의 차이 및 선택 기준 비교실행 계획·힌트 예시 (Oracle 기준 USE_MERGE 등)SQLD·SQLP 시험 포인트 위주 요약
+• 이미 필요한 정렬 순서가 확보된 집합을 합칠 때 [1] (https://wikidocs.net/496263),
+
+실행 계획에서는 보통 MERGE JOIN과 함께 양쪽 SORT (JOIN) 형태로 나타나며, 힌트(예: Oracle 계열의 USE_MERGE)로 유도하기도 합니다.
+```
